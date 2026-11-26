@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday Bestie! ✨🎂</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Segoe UI", Roboto, sans-serif;
+        background: linear-gradient(135deg, #ffe5ec 0%, #e2ece9 100%);
+        color: #4a4e69;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 16px;
+        overflow-x: hidden;
+      }
+      .card {
+        width: 100%;
+        max-width: 400px;
+        background: #ffffff;
+        border-radius: 28px;
+        box-shadow: 0 12px 30px rgba(255, 133, 161, 0.25);
+        padding: 24px 18px;
+        text-align: center;
+        position: relative;
+        border: 4px solid #ffc2d1;
+        min-height: 560px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .dots {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        background: #ffe5ec;
+        border-radius: 50%;
+        transition: 0.3s;
+      }
+      .dot.active {
+        width: 22px;
+        background: #ff7096;
+        border-radius: 10px;
+      }
+      .slide {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        flex-grow: 1;
+        animation: muncul 0.4s ease;
+      }
+      .slide.active {
+        display: flex;
+      }
+      @keyframes muncul {
+        from {
+          opacity: 0;
+          transform: scale(0.95);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+      h1,
+      h2 {
+        color: #ff5c8a;
+        margin-bottom: 10px;
+        line-height: 1.3;
+      }
+      p {
+        font-size: 14px;
+        line-height: 1.5;
+        margin-bottom: 12px;
+      }
+      .photo-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        width: 100%;
+        margin: 8px 0 14px 0;
+      }
+      .polaroid-mini {
+        background: #fff;
+        padding: 6px 6px 14px 6px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        border-radius: 10px;
+        border: 1px solid #f2f2f2;
+      }
+      .polaroid-mini.wide {
+        grid-column: span 2;
+        transform: rotate(-1deg);
+      }
+      .polaroid-mini img {
+        width: 100%;
+        height: 115px;
+        object-fit: cover;
+        border-radius: 6px;
+        background: #ffe5ec;
+        display: block;
+      }
+      .polaroid-mini.wide img {
+        height: 135px;
+      }
+      .polaroid-mini span {
+        display: block;
+        margin-top: 5px;
+        font-size: 11px;
+        color: #777;
+        font-weight: bold;
+      }
+      .video-box {
+        width: 100%;
+        border-radius: 16px;
+        overflow: hidden;
+        margin: 8px 0 14px 0;
+        background: #111;
+      }
+      video {
+        width: 100%;
+        max-height: 250px;
+        display: block;
+      }
+      .note {
+        background: #fff9ec;
+        border: 2px dashed #ffd166;
+        border-radius: 14px;
+        padding: 12px 14px;
+        margin-bottom: 10px;
+        width: 100%;
+        text-align: left;
+        font-size: 14px;
+      }
+      .env-area {
+        width: 100%;
+        margin: 10px 0;
+        cursor: pointer;
+        position: relative;
+      }
+      .envelope {
+        width: 270px;
+        height: 175px;
+        background: #ff85a1;
+        margin: 15px auto;
+        border-radius: 0 0 16px 16px;
+        position: relative;
+        box-shadow: 0 10px 25px rgba(255, 112, 150, 0.3);
+        transition: transform 0.3s;
+      }
+      .envelope:hover {
+        transform: scale(1.03);
+      }
+      .envelope::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        border-left: 135px solid transparent;
+        border-right: 135px solid transparent;
+        border-top: 95px solid #ff5c8a;
+        z-index: 3;
+      }
+      .envelope::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        border-left: 135px solid #ff9ebb;
+        border-right: 135px solid #ff9ebb;
+        border-bottom: 90px solid #ffb3c6;
+        border-top: 85px solid transparent;
+        border-radius: 0 0 16px 16px;
+        z-index: 2;
+      }
+      .seal {
+        position: absolute;
+        top: 68px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 42px;
+        height: 42px;
+        background: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        z-index: 4;
+        animation: detak 1.2s infinite;
+      }
+      @keyframes detak {
+        0%,
+        100% {
+          transform: translateX(-50%) scale(1);
+        }
+        50% {
+          transform: translateX(-50%) scale(1.12);
+        }
+      }
+      .letter-paper {
+        display: none;
+        background: #fffdf9;
+        border: 2px solid #ffe5ec;
+        border-radius: 18px;
+        padding: 18px 16px;
+        text-align: left;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        max-height: 310px;
+        overflow-y: auto;
+        animation: bukaSurat 0.6s ease;
+        width: 100%;
+      }
+      @keyframes bukaSurat {
+        from {
+          opacity: 0;
+          transform: translateY(25px) scale(0.95);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+      .letter-paper p {
+        font-size: 13.5px;
+        line-height: 1.65;
+        color: #555;
+        margin-bottom: 10px;
+      }
+      .letter-sign {
+        text-align: right;
+        font-weight: bold;
+        color: #ff5c8a;
+        font-size: 13.5px;
+        margin-top: 8px;
+      }
+      .kupon {
+        background: linear-gradient(135deg, #ff7096, #ff9ebb);
+        color: #fff;
+        padding: 18px;
+        border-radius: 18px;
+        border: 3px dashed #fff;
+        margin: 12px 0;
+        width: 100%;
+      }
+      .btn-group {
+        display: none;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 14px;
+      }
+      button {
+        background: #ff7096;
+        color: #fff;
+        border: none;
+        padding: 12px 18px;
+        border-radius: 50px;
+        font-size: 14px;
+        font-weight: bold;
+        cursor: pointer;
+        flex: 1;
+      }
+      button:hover {
+        background: #ff5c8a;
+      }
+      #btnPrev {
+        background: #e2ece9;
+        color: #4a4e69;
+      }
+      #btnPrev:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+      .music-toggle {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        border-radius: 50%;
+        background: #ffe5ec;
+        color: #ff5c8a;
+        font-size: 15px;
+        flex: none;
+      }
+      .confetti {
+        position: fixed;
+        width: 9px;
+        height: 9px;
+        top: -10px;
+        z-index: 99;
+        animation: jatuh 2.5s linear forwards;
+      }
+      @keyframes jatuh {
+        to {
+          transform: translateY(105vh) rotate(720deg);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <button type="button" class="music-toggle" id="btnMusik">🎵</button>
+      <div class="dots" id="dotsBox"></div>
+
+      <!-- SLIDE 1 -->
+      <div class="slide active">
+        <div style="font-size: 56px; margin-bottom: 10px">🎂✨</div>
+        <h1>Happy Birthday,<br />Bestieku!</h1>
+        <p>
+          Spesial buat sahabat sekaligus saudara terbaikku. Ada 6 foto, 2 video,
+          dan 1 surat rahasia di dalam sini! 🤍
+        </p>
+        <button
+          type="button"
+          id="btnMulai"
+          style="flex: none; width: 85%; margin-top: 8px"
+        >
+          Buka Kado 🎁
+        </button>
+      </div>
+
+      <!-- SLIDE 2 -->
+      <div class="slide">
+        <h2>Galeri Kita (Part 1) 📸</h2>
+        <div class="photo-grid">
+          <div class="polaroid-mini">
+            <img src="foto1.jpeg" alt="Foto 1" /><span>Momen Favorit ✨</span>
+          </div>
+          <div class="polaroid-mini">
+            <img src="foto2.jpeg" alt="Foto 2" /><span>Selalu Kompak 🫶</span>
+          </div>
+          <div class="polaroid-mini wide">
+            <img src="foto3.jpeg" alt="Foto 3" /><span
+              >Partner in Crime Sejak Dulu 💕</span
+            >
+          </div>
+        </div>
+        <p>Nggak nyangka kita udah ngumpulin banyak banget kenangan bareng!</p>
+      </div>
+
+      <!-- SLIDE 3 -->
+      <div class="slide">
+        <h2>Video Random #1 🎥</h2>
+        <div class="video-box">
+          <video id="vid1" controls playsinline>
+            <source src="video1.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <p>
+          Lihat kelakuan yang lagi ulang tahun hari ini 😂 Sehat dan bahagia
+          terus ya!
+        </p>
+      </div>
+
+      <!-- SLIDE 4 -->
+      <div class="slide">
+        <h2>Galeri Kita (Part 2) 🌸</h2>
+        <div class="photo-grid">
+          <div class="polaroid-mini wide">
+            <img src="foto4.jpeg" alt="Foto 4" /><span
+              >Vibes Paling Seru 🌈</span
+            >
+          </div>
+          <div class="polaroid-mini">
+            <img src="foto5.jpeg" alt="Foto 5" /><span>Ketawa Terus 😄</span>
+          </div>
+          <div class="polaroid-mini">
+            <img src="foto6.jpeg" alt="Foto 6" /><span>Bestie Forever 🤍</span>
+          </div>
+        </div>
+        <p>Makasih udah selalu jadi tempat pulang paling nyaman buat aku.</p>
+      </div>
+
+      <!-- SLIDE 5 -->
+      <div class="slide">
+        <h2>Video Random #2 🎬</h2>
+        <div class="video-box">
+          <video id="vid2" controls playsinline>
+            <source src="video2.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <p>
+          Satu lagi video spesial buat ngingetin betapa serunya hari-hari kita!
+        </p>
+      </div>
+
+      <!-- SLIDE 6 -->
+      <div class="slide">
+        <h2>Surat Rahasia Buatmu 💌</h2>
+        <div id="envWrapper" class="env-area">
+          <div class="envelope"><div class="seal">💖</div></div>
+          <p style="font-size: 13px; color: #ff5c8a; font-weight: bold">
+            Ketuk amplop di atas untuk membuka surat ✨
+          </p>
+        </div>
+        <div id="letterContent" class="letter-paper">
+          <p><b>Hai kamu, sahabat sekaligus saudaraku... 🤍</b></p>
+          <p>
+            Selamat ulang tahun ya! Rasanya bersyukur banget punya kamu di hidup
+            aku. Bukan cuma karena ikatan saudara, tapi karena kamu benar-benar
+            jadi orang yang paling ngerti aku tanpa perlu banyak penjelasan.
+          </p>
+          <p>
+            Terima kasih sudah selalu ada di setiap fase hidupku—dari momen
+            paling receh sampai saat-saat berat yang bikin capek. Makasih sudah
+            selalu dengerin ceritaku dan jadi tempat pulang paling nyaman.
+          </p>
+          <p>
+            Di umur yang baru ini, aku berdoa semoga semua hal baik selalu
+            berpihak ke kamu. Semoga hatimu selalu tenang, langkahmu dimudahkan,
+            dan apa pun yang lagi kamu perjuangkan segera tercapai. Jangan
+            pernah merasa sendirian ya, aku akan selalu ada di barisan paling
+            depan buat dukung kamu!
+          </p>
+          <div class="letter-sign">
+            Sayang kamu selalu,<br />Saudara & Bestie-mu 🫶
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 7 -->
+      <div class="slide">
+        <h2>3 Hal Tentang Kamu 🌟</h2>
+        <div class="note">
+          💖 <b>Selalu Ada:</b> Nggak pernah absen dengerin ceritaku kapan pun
+          aku butuh.
+        </div>
+        <div class="note">
+          😂 <b>Moodbooster:</b> Selalu sukses bikin suasana jadi seru dan nggak
+          pernah garing.
+        </div>
+        <div class="note">
+          🛡️ <b>Support System:</b> Selalu dukung hal-hal baik yang aku lakuin.
+        </div>
+      </div>
+
+      <!-- SLIDE 8 -->
+      <div class="slide">
+        <h2>Doa & Hadiah 🎁</h2>
+        <p>
+          Semoga di umur yang baru ini semua impianmu tercapai dan makin
+          dilancarkan rezekinya!
+        </p>
+        <div class="kupon">
+          <h3 style="margin-bottom: 6px">🎟️ KUPON TRAKTIRAN</h3>
+          <p style="font-size: 13px; margin: 0">
+            Screenshot halaman ini buat klaim <b>Jajan Bebas</b> gratis dari
+            aku!
+          </p>
+        </div>
+        <button
+          type="button"
+          id="btnRayakan"
+          style="flex: none; padding: 10px 20px; font-size: 13px"
+        >
+          Rayakan Lagi 🎉
+        </button>
+      </div>
+
+      <div class="btn-group" id="navBox">
+        <button type="button" id="btnPrev">⬅️ Balik</button>
+        <button type="button" id="btnNext">Lanjut ➡️</button>
+      </div>
+    </div>
+
+    <script>
+      var idx = 0,
+        slides = document.querySelectorAll(".slide"),
+        dotsBox = document.getElementById("dotsBox");
+      var navBox = document.getElementById("navBox"),
+        btnPrev = document.getElementById("btnPrev"),
+        btnNext = document.getElementById("btnNext");
+      var btnMusik = document.getElementById("btnMusik"),
+        v1 = document.getElementById("vid1"),
+        v2 = document.getElementById("vid2");
+      var ctx = null,
+        on = false,
+        timer = null,
+        step = 0;
+      var melodi = [
+        [262, 0.3],
+        [262, 0.3],
+        [294, 0.6],
+        [262, 0.6],
+        [349, 0.6],
+        [330, 1.0],
+        [262, 0.3],
+        [262, 0.3],
+        [294, 0.6],
+        [262, 0.6],
+        [392, 0.6],
+        [349, 1.0],
+        [262, 0.3],
+        [262, 0.3],
+        [523, 0.6],
+        [440, 0.6],
+        [349, 0.6],
+        [330, 0.6],
+        [294, 1.0],
+        [466, 0.3],
+        [466, 0.3],
+        [440, 0.6],
+        [349, 0.6],
+        [392, 0.6],
+        [349, 1.2],
+      ];
+
+      for (var i = 0; i < slides.length; i++) {
+        var d = document.createElement("div");
+        d.className = i === 0 ? "dot active" : "dot";
+        dotsBox.appendChild(d);
+      }
+      var dots = document.querySelectorAll(".dot");
+
+      function mainNada() {
+        if (!on) return;
+        if (!ctx)
+          ctx = new (window.AudioContext || window.webkitAudioContext)();
+        if (ctx.state === "suspended") ctx.resume();
+        var n = melodi[step],
+          osc = ctx.createOscillator(),
+          g = ctx.createGain();
+        osc.frequency.value = n;
+        g.gain.setValueAtTime(0.12, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + n);
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + n);
+        step = (step + 1) % melodi.length;
+        timer = setTimeout(mainNada, n * 850);
+      }
+      function playM() {
+        if (!on) {
+          on = true;
+          btnMusik.textContent = "🔊";
+          mainNada();
+        }
+      }
+      function stopM() {
+        on = false;
+        clearTimeout(timer);
+        btnMusik.textContent = "🔇";
+      }
+
+      function konfeti() {
+        var w = ["#ff5c8a", "#ffd166", "#06d6a0", "#118ab2"];
+        for (var i = 0; i < 40; i++) {
+          var k = document.createElement("div");
+          k.className = "confetti";
+          k.style.left = Math.random() * 100 + "vw";
+          k.style.backgroundColor = w[i % 4];
+          k.style.animationDuration = Math.random() * 1.5 + 1.5 + "s";
+          document.body.appendChild(k);
+          setTimeout(
+            function (e) {
+              e.remove();
+            },
+            3000,
+            k,
+          );
+        }
+      }
+
+      function go(n) {
+        v1.pause();
+        v2.pause();
+        slides[idx].classList.remove("active");
+        dots[idx].classList.remove("active");
+        idx = n;
+        slides[idx].classList.add("active");
+        dots[idx].classList.add("active");
+        btnPrev.disabled = idx === 0;
+        btnNext.style.display = idx === slides.length - 1 ? "none" : "block";
+        if (idx === slides.length - 1) konfeti();
+      }
+
+      document.getElementById("btnMulai").onclick = function () {
+        navBox.style.display = "flex";
+        go(1);
+        konfeti();
+        playM();
+      };
+      document.getElementById("envWrapper").onclick = function () {
+        this.style.display = "none";
+        document.getElementById("letterContent").style.display = "block";
+        konfeti();
+      };
+      btnNext.onclick = function () {
+        if (idx < slides.length - 1) go(idx + 1);
+      };
+      btnPrev.onclick = function () {
+        if (idx > 0) go(idx - 1);
+      };
+      btnMusik.onclick = function () {
+        on ? stopM() : playM();
+      };
+      document.getElementById("btnRayakan").onclick = konfeti;
+      v1.onplay = stopM;
+      v2.onplay = stopM;
+    </script>
+  </body>
+</html>
